@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "clauses": [
+    {
+      "policy": "hackathon",
+      "key": "team-limit",
+      "id": "H-2.1",
+      "version": "1.0",
+      "effective": "2027-02-01",
+      "value": "4",
+      "text": "Teams may have at most four members."
+    },
+    {
+      "policy": "hackathon",
+      "key": "team-limit",
+      "id": "H-2.1",
+      "version": "2.0",
+      "effective": "2027-03-01",
+      "value": "5",
+      "text": "Teams may have at most five members."
+    },
+    {
+      "policy": "hackathon",
+      "key": "deadline",
+      "id": "H-4.2",
+      "version": "1.0",
+      "effective": "2027-02-01",
+      "value": "2027-03-05 18:00 IST",
+      "text": "Submissions close on 5 March 2027 at 18:00 IST."
+    },
+    {
+      "policy": "hackathon",
+      "key": "fee",
+      "id": "H-2.3",
+      "version": "1.0",
+      "effective": "2027-02-01",
+      "value": "₹0",
+      "text": "No registration fee is charged."
+    },
+    {
+      "policy": "hackathon",
+      "key": "ai-policy",
+      "id": "H-6.2",
+      "version": "2.0",
+      "effective": "2027-03-01",
+      "value": "Allowed with disclosure",
+      "text": "AI tools may be used with disclosure."
+    },
+    {
+      "policy": "hackathon",
+      "key": "venue",
+      "id": "H-1.2",
+      "version": "2.0",
+      "effective": "2027-03-01",
+      "value": "Demo Hall A",
+      "text": "Participants gather in Demo Hall A."
+    },
+    {
+      "policy": "hackathon",
+      "key": "venue",
+      "id": "H-1.3",
+      "version": "2.0",
+      "effective": "2027-03-01",
+      "value": "Demo Hall B",
+      "text": "Participants gather in Demo Hall B."
+    },
+    {
+      "policy": "retailer",
+      "key": "review-window",
+      "id": "R-3.1",
+      "version": "1.0",
+      "effective": "2027-01-01",
+      "value": "30 days",
+      "text": "Customers may request a review within 30 days."
+    },
+    {
+      "policy": "retailer",
+      "key": "review-window",
+      "id": "R-3.1",
+      "version": "2.0",
+      "effective": "2027-04-01",
+      "value": "14 days",
+      "text": "Customers may request a review within 14 days."
+    },
+    {
+      "policy": "retailer",
+      "key": "contact",
+      "id": "R-5.1",
+      "version": "1.0",
+      "effective": "2027-01-01",
+      "value": "Service desk",
+      "text": "Contact the service desk to submit a review request."
+    }
+  ]
+}

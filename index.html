@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PolicyProof | Change audit</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui;color:#eff5ff;background:#111721;--panel:#1a2434;--muted:#adbed3;--accent:#70f4bb}*{box-sizing:border-box}body{margin:0}.wrap{max-width:1080px;margin:auto;padding:clamp(18px,4vw,42px)}header{display:flex;gap:24px;justify-content:space-between;align-items:start}h1{margin:.1rem 0 .45rem;font-size:clamp(2.8rem,8vw,5rem);line-height:1}p{line-height:1.45}.eyebrow{letter-spacing:.12em;color:var(--accent);font-size:.8rem;text-transform:uppercase}.muted,small{color:var(--muted)}.panel,.result article{border:1px solid #3e526e;background:var(--panel);border-radius:12px;padding:16px}.panel{margin:20px 0 14px}form,.result{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}form label{display:grid;gap:.35rem;font-weight:650}input,select,button{min-height:44px;border-radius:8px;border:1px solid #647792;padding:.52rem .65rem;background:#111721;color:inherit;font:inherit}button{cursor:pointer;font-weight:700}button.primary{border-color:var(--accent);color:#061e16;background:var(--accent)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid white;outline-offset:3px}.samples{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0 0}.samples button{font-size:.9rem}.kpi{white-space:nowrap;border:1px solid #528675;border-radius:20px;padding:.6rem .8rem;color:var(--accent)}h2{font-size:1.38rem;margin:.2rem 0}.result h3{margin:0;font-size:1rem;color:var(--muted)}.result strong{display:block;font-size:1.3rem;margin:.35rem 0}.evidence{margin:.45rem 0 0;padding-left:1.2rem;overflow-wrap:anywhere}.evidence li{margin:.3rem 0}.outcome{font-weight:bold;margin:1rem 0 .7rem}footer{margin-top:1.2rem;color:var(--muted);font-size:.88rem}@media(min-width:780px){form{grid-template-columns:1fr 1.2fr 1fr 1fr auto;align-items:end}}@media(max-width:460px){header{display:block}.kpi{display:inline-block}.result{grid-template-columns:1fr}}
+</style>
+<main class="wrap"><header><div><span class="eyebrow">Policy regression lab · synthetic data</span><h1>PolicyProof</h1><p class="muted">Compare what a policy says on two dates. Every answer includes its clause, version, and effective date.</p></div><output id="score" class="kpi">Checking cases…</output></header>
+<section class="panel" aria-labelledby="compare-heading"><h2 id="compare-heading">Compare releases</h2><form id="compare">
+<label>Policy<select name="policy"><option value="hackathon">Fictional hackathon</option><option value="retailer">Fictional retailer</option></select></label>
+<label>Question<select name="key"></select></label>
+<label>Before<input name="before" type="date" required value="2027-02-28"></label>
+<label>After<input name="after" type="date" required value="2027-03-01"></label>
+<button class="primary">Compare</button></form>
+<div class="samples" aria-label="Example comparisons"><button type="button" data-preset="team">Team limit: 4 → 5</button><button type="button" data-preset="deadline">Unchanged deadline</button><button type="button" data-preset="conflict">Conflict: no answer</button><button type="button" data-preset="retailer">Retailer review window</button><button type="button" data-preset="missing">Missing rule</button></div></section>
+<p id="outcome" class="outcome" role="status">Loading comparison…</p><section class="result" id="results" aria-label="Comparison evidence"></section>
+<footer>Local prototype. Fictional policies only. No network services, AI calls, or live guidance.</footer></main>
+<script>
+const form=document.querySelector('#compare'), fields=form.elements, result=document.querySelector('#results'), outcome=document.querySelector('#outcome');
+const options={hackathon:{'team-limit':'Maximum team size',deadline:'Submission deadline',fee:'Registration fee','ai-policy':'AI usage',venue:'Venue',prizes:'Prize amount'},retailer:{'review-window':'Review window',contact:'Review contact'}};
+function choices(){fields.key.replaceChildren(...Object.entries(options[fields.policy.value]).map(([id,label])=>new Option(label,id)))}
+let serial=0;
+function view(title, data){
+ const article=document.createElement('article'),h=document.createElement('h3'),answer=document.createElement('strong');
+ h.textContent=title+' · '+data.as_of;answer.textContent=data.status==='answered'?data.answer:data.status==='conflict'?'Abstained: conflict':'Abstained: missing evidence';article.append(h,answer);
+ if(data.reason){const p=document.createElement('small');p.textContent=data.reason;article.append(p)}
+ if(data.citations.length){const list=document.createElement('ul');list.className='evidence';for(const c of data.citations){const li=document.createElement('li'), quote=document.createElement('small');li.textContent=c.id+' · v'+c.version+' · effective '+c.effective;quote.textContent=c.text;li.append(document.createElement('br'),quote);list.append(li)}article.append(list)}
+ return article;
+}
+async function compare(){
+ const token=++serial;outcome.textContent='Checking evidence…';result.replaceChildren();
+ try {const response=await fetch('/api/compare?'+new URLSearchParams(new FormData(form)));const data=await response.json();if(token!==serial)return;if(!response.ok)throw Error(data.error);outcome.textContent={changed:'Changed between these dates',unchanged:'No change between these dates',abstention:'No definitive comparison: evidence missing or conflicting'}[data.result];result.append(view('Before',data.before),view('After',data.after));}catch(error){if(token===serial)outcome.textContent=error.message||'Unable to compare.'}
+}
+const presets={team:['hackathon','team-limit'],deadline:['hackathon','deadline'],conflict:['hackathon','venue'],retailer:['retailer','review-window','2027-03-31','2027-04-01'],missing:['hackathon','prizes']};
+for(const b of document.querySelectorAll('[data-preset]'))b.addEventListener('click',()=>{const [p,k,from='2027-02-28',to='2027-03-01']=presets[b.dataset.preset];fields.policy.value=p;choices();fields.key.value=k;fields.before.value=from;fields.after.value=to;compare()});
+fields.policy.addEventListener('change',choices);form.addEventListener('submit',e=>{e.preventDefault();compare()});
+choices();compare();fetch('/api/regression').then(r=>r.json()).then(d=>document.querySelector('#score').textContent=d.passed+'/'+d.total+' cases passed').catch(()=>document.querySelector('#score').textContent='Cases unavailable');
+</script></html>

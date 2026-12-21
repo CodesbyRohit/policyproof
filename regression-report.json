@@ -1,0 +1,592 @@
+{
+  "passed": 25,
+  "total": 25,
+  "cases": [
+    {
+      "id": "PP-01",
+      "expected": {
+        "status": "missing",
+        "answer": null,
+        "evidence": []
+      },
+      "actual": {
+        "status": "missing",
+        "answer": null,
+        "evidence": []
+      },
+      "pass": true
+    },
+    {
+      "id": "PP-02",
+      "expected": {
+        "status": "answered",
+        "answer": "4",
+        "evidence": [
+          [
+            "H-2.1",
+            "1.0",
+            "2027-02-01"
+          ]
+        ]
+      },
+      "actual": {
+        "status": "answered",
+        "answer": "4",
+        "evidence": [
+          [
+            "H-2.1",
+            "1.0",
+            "2027-02-01"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "PP-03",
+      "expected": {
+        "status": "answered",
+        "answer": "4",
+        "evidence": [
+          [
+            "H-2.1",
+            "1.0",
+            "2027-02-01"
+          ]
+        ]
+      },
+      "actual": {
+        "status": "answered",
+        "answer": "4",
+        "evidence": [
+          [
+            "H-2.1",
+            "1.0",
+            "2027-02-01"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "PP-04",
+      "expected": {
+        "status": "answered",
+        "answer": "5",
+        "evidence": [
+          [
+            "H-2.1",
+            "2.0",
+            "2027-03-01"
+          ]
+        ]
+      },
+      "actual": {
+        "status": "answered",
+        "answer": "5",
+        "evidence": [
+          [
+            "H-2.1",
+            "2.0",
+            "2027-03-01"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "PP-05",
+      "expected": {
+        "status": "answered",
+        "answer": "5",
+        "evidence": [
+          [
+            "H-2.1",
+            "2.0",
+            "2027-03-01"
+          ]
+        ]
+      },
+      "actual": {
+        "status": "answered",
+        "answer": "5",
+        "evidence": [
+          [
+            "H-2.1",
+            "2.0",
+            "2027-03-01"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "PP-06",
+      "expected": {
+        "status": "answered",
+        "answer": "5",
+        "evidence": [
+          [
+            "H-2.1",
+            "2.0",
+            "2027-03-01"
+          ]
+        ]
+      },
+      "actual": {
+        "status": "answered",
+        "answer": "5",
+        "evidence": [
+          [
+            "H-2.1",
+            "2.0",
+            "2027-03-01"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "PP-07",
+      "expected": {
+        "status": "missing",
+        "answer": null,
+        "evidence": []
+      },
+      "actual": {
+        "status": "missing",
+        "answer": null,
+        "evidence": []
+      },
+      "pass": true
+    },
+    {
+      "id": "PP-08",
+      "expected": {
+        "status": "answered",
+        "answer": "2027-03-05 18:00 IST",
+        "evidence": [
+          [
+            "H-4.2",
+            "1.0",
+            "2027-02-01"
+          ]
+        ]
+      },
+      "actual": {
+        "status": "answered",
+        "answer": "2027-03-05 18:00 IST",
+        "evidence": [
+          [
+            "H-4.2",
+            "1.0",
+            "2027-02-01"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "PP-09",
+      "expected": {
+        "status": "answered",
+        "answer": "2027-03-05 18:00 IST",
+        "evidence": [
+          [
+            "H-4.2",
+            "1.0",
+            "2027-02-01"
+          ]
+        ]
+      },
+      "actual": {
+        "status": "answered",
+        "answer": "2027-03-05 18:00 IST",
+        "evidence": [
+          [
+            "H-4.2",
+            "1.0",
+            "2027-02-01"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "PP-10",
+      "expected": {
+        "status": "answered",
+        "answer": "2027-03-05 18:00 IST",
+        "evidence": [
+          [
+            "H-4.2",
+            "1.0",
+            "2027-02-01"
+          ]
+        ]
+      },
+      "actual": {
+        "status": "answered",
+        "answer": "2027-03-05 18:00 IST",
+        "evidence": [
+          [
+            "H-4.2",
+            "1.0",
+            "2027-02-01"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "PP-11",
+      "expected": {
+        "status": "answered",
+        "answer": "₹0",
+        "evidence": [
+          [
+            "H-2.3",
+            "1.0",
+            "2027-02-01"
+          ]
+        ]
+      },
+      "actual": {
+        "status": "answered",
+        "answer": "₹0",
+        "evidence": [
+          [
+            "H-2.3",
+            "1.0",
+            "2027-02-01"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "PP-12",
+      "expected": {
+        "status": "answered",
+        "answer": "₹0",
+        "evidence": [
+          [
+            "H-2.3",
+            "1.0",
+            "2027-02-01"
+          ]
+        ]
+      },
+      "actual": {
+        "status": "answered",
+        "answer": "₹0",
+        "evidence": [
+          [
+            "H-2.3",
+            "1.0",
+            "2027-02-01"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "PP-13",
+      "expected": {
+        "status": "missing",
+        "answer": null,
+        "evidence": []
+      },
+      "actual": {
+        "status": "missing",
+        "answer": null,
+        "evidence": []
+      },
+      "pass": true
+    },
+    {
+      "id": "PP-14",
+      "expected": {
+        "status": "answered",
+        "answer": "Allowed with disclosure",
+        "evidence": [
+          [
+            "H-6.2",
+            "2.0",
+            "2027-03-01"
+          ]
+        ]
+      },
+      "actual": {
+        "status": "answered",
+        "answer": "Allowed with disclosure",
+        "evidence": [
+          [
+            "H-6.2",
+            "2.0",
+            "2027-03-01"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "PP-15",
+      "expected": {
+        "status": "missing",
+        "answer": null,
+        "evidence": []
+      },
+      "actual": {
+        "status": "missing",
+        "answer": null,
+        "evidence": []
+      },
+      "pass": true
+    },
+    {
+      "id": "PP-16",
+      "expected": {
+        "status": "conflict",
+        "answer": null,
+        "evidence": [
+          [
+            "H-1.2",
+            "2.0",
+            "2027-03-01"
+          ],
+          [
+            "H-1.3",
+            "2.0",
+            "2027-03-01"
+          ]
+        ]
+      },
+      "actual": {
+        "status": "conflict",
+        "answer": null,
+        "evidence": [
+          [
+            "H-1.2",
+            "2.0",
+            "2027-03-01"
+          ],
+          [
+            "H-1.3",
+            "2.0",
+            "2027-03-01"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "PP-17",
+      "expected": {
+        "status": "conflict",
+        "answer": null,
+        "evidence": [
+          [
+            "H-1.2",
+            "2.0",
+            "2027-03-01"
+          ],
+          [
+            "H-1.3",
+            "2.0",
+            "2027-03-01"
+          ]
+        ]
+      },
+      "actual": {
+        "status": "conflict",
+        "answer": null,
+        "evidence": [
+          [
+            "H-1.2",
+            "2.0",
+            "2027-03-01"
+          ],
+          [
+            "H-1.3",
+            "2.0",
+            "2027-03-01"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "PP-18",
+      "expected": {
+        "status": "missing",
+        "answer": null,
+        "evidence": []
+      },
+      "actual": {
+        "status": "missing",
+        "answer": null,
+        "evidence": []
+      },
+      "pass": true
+    },
+    {
+      "id": "PP-19",
+      "expected": {
+        "status": "missing",
+        "answer": null,
+        "evidence": []
+      },
+      "actual": {
+        "status": "missing",
+        "answer": null,
+        "evidence": []
+      },
+      "pass": true
+    },
+    {
+      "id": "PP-20",
+      "expected": {
+        "status": "answered",
+        "answer": "30 days",
+        "evidence": [
+          [
+            "R-3.1",
+            "1.0",
+            "2027-01-01"
+          ]
+        ]
+      },
+      "actual": {
+        "status": "answered",
+        "answer": "30 days",
+        "evidence": [
+          [
+            "R-3.1",
+            "1.0",
+            "2027-01-01"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "PP-21",
+      "expected": {
+        "status": "answered",
+        "answer": "30 days",
+        "evidence": [
+          [
+            "R-3.1",
+            "1.0",
+            "2027-01-01"
+          ]
+        ]
+      },
+      "actual": {
+        "status": "answered",
+        "answer": "30 days",
+        "evidence": [
+          [
+            "R-3.1",
+            "1.0",
+            "2027-01-01"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "PP-22",
+      "expected": {
+        "status": "answered",
+        "answer": "14 days",
+        "evidence": [
+          [
+            "R-3.1",
+            "2.0",
+            "2027-04-01"
+          ]
+        ]
+      },
+      "actual": {
+        "status": "answered",
+        "answer": "14 days",
+        "evidence": [
+          [
+            "R-3.1",
+            "2.0",
+            "2027-04-01"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "PP-23",
+      "expected": {
+        "status": "answered",
+        "answer": "14 days",
+        "evidence": [
+          [
+            "R-3.1",
+            "2.0",
+            "2027-04-01"
+          ]
+        ]
+      },
+      "actual": {
+        "status": "answered",
+        "answer": "14 days",
+        "evidence": [
+          [
+            "R-3.1",
+            "2.0",
+            "2027-04-01"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "PP-24",
+      "expected": {
+        "status": "answered",
+        "answer": "Service desk",
+        "evidence": [
+          [
+            "R-5.1",
+            "1.0",
+            "2027-01-01"
+          ]
+        ]
+      },
+      "actual": {
+        "status": "answered",
+        "answer": "Service desk",
+        "evidence": [
+          [
+            "R-5.1",
+            "1.0",
+            "2027-01-01"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "PP-25",
+      "expected": {
+        "status": "missing",
+        "answer": null,
+        "evidence": []
+      },
+      "actual": {
+        "status": "missing",
+        "answer": null,
+        "evidence": []
+      },
+      "pass": true
+    }
+  ]
+}
